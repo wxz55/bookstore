@@ -22,4 +22,11 @@ public class Result<T> {
         result.message = message;
         return result;
     }
+
+    public static <T> Result<T> unauthorized(String message) {
+        Result<T> result = new Result<>();
+        result.code = 401;
+        result.message = message;
+        return result;
+    }
 }
