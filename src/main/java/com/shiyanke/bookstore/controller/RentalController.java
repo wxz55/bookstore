@@ -2,11 +2,14 @@ package com.shiyanke.bookstore.controller;
 
 
 import com.shiyanke.bookstore.commen.Result;
+import com.shiyanke.bookstore.entity.RentalRecord;
 import com.shiyanke.bookstore.service.RentalService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 
 @RestController
@@ -16,6 +19,15 @@ public class RentalController {
 
     @Resource
     private RentalService rentalService;
+
+    @GetMapping
+    @Operation(summary = "获取租赁记录列表")
+    public Result<List<RentalRecord>> list(@RequestParam(required = false) Integer status) {
+        List<RentalRecord> records = status != null
+                ? rentalService.lambdaQuery().eq(RentalRecord::getStatus, status).list()
+                : rentalService.list();
+        return Result.success(records);
+    }
 
     @PostMapping("/borrow")
     @Operation(summary = "借阅图书")

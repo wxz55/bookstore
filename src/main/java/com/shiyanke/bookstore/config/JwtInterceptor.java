@@ -24,7 +24,7 @@ public class JwtInterceptor implements HandlerInterceptor {
         if (!StringUtils.hasText(token)) {
             response.setStatus(401);
             response.setContentType("application/json;charset=UTF-8");
-            response.getWriter().write("{\"code\":401,\"message\":\"未提供Token\"}");
+            response.getWriter().write("{\"code\":401,\"message\":\"无法访问\"}");
             return false;
         }
 

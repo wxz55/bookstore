@@ -36,14 +36,23 @@ public class BookServiceImpl extends ServiceImpl<BookMapper, Book> implements Bo
         return true;
     }
 
+    // ... existing code ...
     @Override
     @Transactional
     public boolean inboundStock(Long bookId, Integer quantity) {
         Book book = this.getById(bookId);
         if (book == null) return false;
-        book.setTotalStock(book.getTotalStock() + quantity);
+
+        int currentTotal = book.getTotalStock() != null ? book.getTotalStock() : 0;
+        int currentRentable = book.getRentableStock() != null ? book.getRentableStock() : 0;
+
+        book.setTotalStock(currentTotal + quantity);
+        book.setRentableStock(currentRentable + quantity);
+
         return this.updateById(book);
     }
+// ... existing code ...
+
 
     @Override
     public List<Book> getLowStockAlertList() {
