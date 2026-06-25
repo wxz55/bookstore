@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/bookstore?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 你的数据库密码
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 开发环境控制台打印SQL，生产环境请关闭
+  global-config:
+    db-config:
+      id-type: auto
+
+# Knife4j 配置（API文档）
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+# =============================================
+# 使用说明：
+# 1. 复制本文件为 application.yaml
+# 2. 修改数据库连接信息（url、username、password）
+# 3. 初始化数据库（运行 doc/schema.sql）
+# 4. 启动项目即可
+# =============================================
